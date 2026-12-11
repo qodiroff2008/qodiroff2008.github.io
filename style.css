@@ -796,29 +796,6 @@ section {
 /* ============================================================
    7. HOZIR
    ============================================================ */
-.now-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s-4);
-}
-
-.now-item .icon-box {
-  margin-bottom: var(--s-7);
-}
-
-.now-kind {
-  display: block;
-  margin-bottom: var(--s-1);
-  font-size: var(--t-sm);
-  color: var(--text-3);
-}
-
-.now-item strong {
-  display: block;
-  font-size: var(--t-lg);
-  font-weight: 600;
-  line-height: 1.4;
-}
 
 
 /* ============================================================
@@ -1000,84 +977,10 @@ section {
   color: var(--inv-text-3);
 }
 
-.values {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s-4);
-  margin-top: calc(var(--s-4) - var(--s-10));
-}
-
-.mini-kind {
-  font-size: var(--t-sm);
-  color: var(--text-3);
-}
-
-.mini p {
-  margin: var(--s-2) 0 0;
-  font-size: var(--t-lg);
-  font-weight: 500;
-  line-height: 1.45;
-}
-
 
 /* ============================================================
    10. YO'LIM
    ============================================================ */
-.side-lists {
-  display: grid;
-  gap: var(--s-6);
-  margin-top: var(--s-7);
-}
-
-.side-lists .label {
-  margin-bottom: var(--s-1);
-}
-
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.list li,
-.facts div {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-3) 0;
-  border-bottom: 1px solid var(--border-strong);
-  font-size: var(--t-md);
-  font-weight: 500;
-}
-
-.list li:last-child,
-.facts div:last-child {
-  border-bottom: none;
-}
-
-.list span {
-  font-size: var(--t-xs);
-  color: var(--text-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.facts {
-  margin: 0;
-}
-
-.facts div {
-  justify-content: space-between;
-}
-
-.facts dt {
-  color: var(--text-3);
-  font-weight: 400;
-}
-
-.facts dd {
-  margin: 0;
-  text-align: right;
-}
 
 /* Vaqt chizig'i */
 .timeline {
@@ -1346,17 +1249,11 @@ section {
     gap: var(--s-7);
   }
 
-  .now-grid,
-  .values {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .projects {
     grid-template-columns: 1fr;
   }
 
-  .poem,
-  .values {
+  .poem {
     margin-top: calc(var(--s-4) - var(--s-9));
   }
 }
@@ -1419,19 +1316,13 @@ section {
     border-radius: var(--r-md);
   }
 
-  .poem,
-  .values {
+  .poem {
     margin-top: calc(var(--s-4) - var(--s-8));
   }
 
   .section-head {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .now-grid,
-  .values {
-    grid-template-columns: 1fr;
   }
 
   .card {
@@ -1444,10 +1335,6 @@ section {
 
   .project h3 {
     font-size: var(--t-2xl);
-  }
-
-  .now-item .icon-box {
-    margin-bottom: var(--s-5);
   }
 
   .footer {
@@ -2069,11 +1956,6 @@ html:has(.mobile-menu[open]) {
   }
 }
 
-/* Qadriyatlar kartochkasidagi ikkinchi sarlavha */
-.mini-kind-2 {
-  display: block;
-  margin-top: var(--s-4);
-}
 
 /* She'riyat: kichik ekranlarda pero va shrift */
 @media (max-width: 600px) {
@@ -2314,4 +2196,50 @@ body::before {
 .mm-foot a {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+
+/* ============================================================
+   19. SHE'RIYAT — kompyuter va noutbukda bitta ekranga sig'adi
+   Bo'lim balandligi ekran balandligidan (yuqori menyusiz) oshmaydi;
+   shrift va masofalar ham ekran balandligiga qarab (vh) moslashadi.
+   ============================================================ */
+@media (min-width: 981px) {
+  .poem {
+    min-height: 0;
+    height: min(720px, calc(100vh - 104px));
+    height: min(720px, calc(100svh - 104px));
+    padding: clamp(var(--s-6), 7vh, var(--s-9)) var(--s-8);
+  }
+
+  .poem-title {
+    font-size: clamp(44px, 8vh, 80px);
+  }
+
+  .poem blockquote {
+    margin-top: clamp(var(--s-2), 2vh, var(--s-5));
+  }
+
+  .poem blockquote p {
+    font-size: clamp(24px, 4.6vh, 44px);
+    line-height: 1.4;
+  }
+
+  .poem .poem-author {
+    margin-top: clamp(var(--s-3), 3vh, var(--s-6));
+  }
+
+  /* Bo'limga menyu orqali o'tilganda ham to'liq ko'rinsin */
+  .poem {
+    scroll-margin-top: 88px;
+  }
+}
+
+/* "Yo'lim": sarlavha vaqt chizig'i bo'ylab aylantirganda yonida qotib turadi */
+@media (min-width: 981px) {
+  #yolim > div:first-child {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
 }
